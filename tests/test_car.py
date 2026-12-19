@@ -49,10 +49,17 @@ class EventStudy(unittest.TestCase):
     def test_short_history(self):
         with tempfile.TemporaryDirectory() as folder:
             data = Path(folder)
-            (data/"SIM.csv").write_text("date,adjusted_close\\n2022-03-04,10\\n")
+            # One session short before Day 0, with all three later sessions.
+            days = [(date(2024, 1, 1) + timedelta(days=i)).isoformat()
+                    for i in range(254)]
+            path = data / "SIM.csv"
+            path.write_text("date,adjusted_close\n" +
+                            "".join(f"{day},10\n" for day in days), encoding="utf-8")
+            self.assertEqual(list(prices(path, "adjusted_close")), days)
+            market = {day: 100 + i % 2 for i, day in enumerate(days)}
             with self.assertRaisesRegex(ValueError, "Trading-day series"):
-                fit_case("SIM", data, [dict(scenario="event", day0="2022-03-04")],
-                         {"2022-03-04":10}, ["2022-03-04"])
+                fit_case("SIM", data, [dict(scenario="event", day0=days[250])],
+                         market, days)
 
     def test_local_hino_prices(self):
         data = ROOT / "data"
