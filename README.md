@@ -18,7 +18,9 @@ Download the repository and run these commands from its root with Python 3.10 or
     python check.py
     python -m unittest discover -s tests -v
 
-The first command sums eight daily abnormal returns from abnormal_returns.csv into six windows and checks them against the rounded estimates in events.csv. The tests also recover known model parameters from synthetic prices and reject missing inputs and insufficient history. This step does not refit the Hino model.
+**Precision.** `check.py` prints each CAR to four decimal places for inspection. The table above, `events.csv` and my research sample (v3) report one decimal place. The script sums the unrounded daily abnormal returns first, then compares `round(car, 1)` with the reference value. For example, the 4 March event-day estimate prints as −13.3884 and is checked against −13.4 log-return percentage points. The sample cannot establish agreement at finer precision.
+
+**Scope.** The public check aggregates eight daily abnormal returns into six windows. The tests also recover known model parameters from synthetic prices and reject missing inputs and insufficient history. This step does not refit the Hino model.
 
 ## Refit from closing prices
 
@@ -34,7 +36,7 @@ Use 24 February 2021 through 10 March 2022 inclusive, or a wider range covering 
 
     python src/car.py --data data --out results
 
-Inspect coverage.csv, car.csv, daily_ar.csv and inputs_sha256.json. The program checks all six estimates at one decimal place. A mismatch exits with an error. Inspect price conventions, session alignment and data revisions before changing any inputs.
+Inspect coverage.csv, car.csv, daily_ar.csv and inputs_sha256.json. The price-based script checks each estimate against the one-decimal reference with an absolute tolerance of 0.050001 percentage points. A mismatch exits with an error. Inspect price conventions, session alignment and data revisions before changing any inputs.
 
 Fit the OLS market model to 221 daily log returns from 25 February 2021 to 19 January 2022 (−250 through −30 relative to 4 March). Hold the model fixed for both dates. Expected intercept ≈ −0.00031080 and TOPIX slope ≈ 1.29043. Subtract fitted from realised log returns, sum across each inclusive window and multiply by 100. The indicative t-statistic ignores prediction uncertainty and is descriptive only.
 
