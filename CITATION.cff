@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this research software when using the replication code."
+title: "Hino Motors: Disclosure Timing and Cumulative Abnormal Returns"
+authors:
+  - family-names: Itagaki
+    given-names: Yumi
+    orcid: "https://orcid.org/0009-0009-3056-8696"
+repository-code: "https://github.com/yumi-itagaki/hino-car-replication"
+license: MIT
